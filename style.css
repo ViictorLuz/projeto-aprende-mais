@@ -1,0 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    /* NOVO: Fundo Gradiente Suave */
+    background: linear-gradient(135deg, #e0eaee 0%, #748c9e 100%);
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh; /* Garante que o fundo cubra a tela toda */
+}
+
+/* --- ESTILO PARA AS NOVAS IMAGENS (BANNERS) --- */
+.banner-img {
+    width: 100%;
+    height: 200px; /* Altura fixa para ficar padronizado */
+    object-fit: cover; /* Ajusta a imagem sem esticar */
+    border-radius: 8px; /* Cantos arredondados */
+    margin-bottom: 25px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15); /* Sombra para dar destaque */
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto; /* Aumentei um pouco a margem */
+    padding: 0 20px;
+}
+
+.site-header {
+    background-color: #ffffff;
+    padding: 20px 0;
+    border-bottom: 2px solid #e0e0e0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Sombra mais suave */
+    border-radius: 0 0 10px 10px; /* Arredonda a parte de baixo do menu */
+}
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0;
+    margin-bottom: 0; /* Correção para o container dentro do header */
+}
+
+.logo {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #4A55A2; 
+    text-decoration: none;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 15px; /* Ajuste leve no espaçamento */
+    flex-wrap: wrap; /* Garante que não quebre em telas menores */
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.main-nav a:hover {
+    background-color: #eef2ff;
+    color: #4A55A2;
+    transform: translateY(-2px); /* Efeito de 'flutuar' leve */
+}
+
+.main-nav a.active {
+    background-color: #4A55A2;
+    color: #ffffff;
+    box-shadow: 0 2px 5px rgba(74, 85, 162, 0.4);
+}
+
+.page-content {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1); /* Sombra mais elegante */
+    margin-top: 10px;
+}
+
+.page-content h1 {
+    color: #4A55A2;
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 15px;
+}
+
+.page-content p {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* --- ESTILOS DA AGENDA (MANTIDOS) --- */
+.agenda-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+#nova-tarefa-input {
+    flex-grow: 1;
+    padding: 15px;
+    font-size: 1rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    transition: border-color 0.3s;
+}
+
+#nova-tarefa-input:focus {
+    outline: none;
+    border-color: #4A55A2;
+}
+
+#add-tarefa-btn {
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    background-color: #4A55A2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+#add-tarefa-btn:hover {
+    background-color: #3a4380;
+    transform: scale(1.05);
+}
+
+#lista-de-tarefas {
+    list-style: none;
+}
+
+#lista-de-tarefas li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: #f8fafc;
+    border-left: 4px solid #4A55A2; /* Detalhe visual na lista */
+    border-radius: 6px;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+#lista-de-tarefas .delete-btn {
+    background-color: #ff5252;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#lista-de-tarefas .delete-btn:hover {
+    background-color: #d32f2f;
+}
+
+/* --- RODAPÉ --- */
+.site-footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px 0;
+    color: #eee; /* Cor clara para contrastar com o fundo escuro do gradiente */
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+/* --- BLOCOS DE CONTEÚDO E QUIZ --- */
+.content-block {
+    margin-top: 30px;
+    padding: 25px;
+    background-color: #f9f9f9;
+    border-left: 5px solid #4A55A2;
+    border-radius: 8px;
+}
+
+.content-block h2 {
+    color: #4A55A2;
+    margin-bottom: 15px;
+}
+
+.quiz-question {
+    margin-top: 20px;
+}
+
+.quiz-options button {
+    display: block;
+    width: 100%;
+    max-width: 100%; /* Ocupa a largura total disponível */
+    padding: 15px;
+    margin-top: 10px;
+    font-size: 1rem;
+    background-color: #ffffff;
+    color: #333;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+.quiz-options button:hover:not(:disabled) {
+    background-color: #f0f4ff;
+    border-color: #4A55A2;
+    color: #4A55A2;
+}
+
+.cta-button button {
+    width: 100%; 
+}

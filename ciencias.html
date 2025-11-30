@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprende+ | Ciências na Prática</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .quiz-options button.correto {
+            background-color: #dcfce7 !important;
+            border: 1px solid #22c55e !important;
+            color: #166534 !important;
+            font-weight: bold;
+        }
+
+        .quiz-options button.incorreto {
+            background-color: #fee2e2 !important;
+            border: 1px solid #ef4444 !important;
+            color: #991b1b !important;
+        }
+
+        .mensagem-resultado {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .msg-sucesso { background-color: #dcfce7; color: #166534; border: 1px solid #22c55e; }
+        .msg-erro { background-color: #fee2e2; color: #991b1b; border: 1px solid #ef4444; }
+
+        #btn-retry-ciencias {
+            display: none;
+            margin-top: 10px;
+            background: none;
+            border: none;
+            color: #4F46E5;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        #btn-retry-ciencias:hover { color: #312e81; }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="logo">Aprende+</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="matematica.html">Matemática</a></li>
+                    <li><a href="portugues.html">Português</a></li>
+                    <li><a href="ciencias.html" class="active">Ciências</a></li>
+                    <li><a href="agenda.html">Agenda</a></li>
+                    <li><a href="dicas.html">Dicas</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="page-content">
+            <h1>Ciências na Prática</h1>
+            <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=1000&auto=format&fit=crop" alt="Ciências Laboratório" class="banner-img">
+            <p>Descubra o mundo ao seu redor com quizzes e curiosidades.</p>
+            
+            <div class="content-block quiz-question">
+                <h2>Teste seu Conhecimento!</h2>
+                <p>Qual é o maior órgão do corpo humano?</p>
+                
+                <div class="quiz-options">
+                    <button onclick="verificarCiencias(this, false)">Fígado</button>
+                    <button onclick="verificarCiencias(this, true)">Pele</button>
+                    <button onclick="verificarCiencias(this, false)">Cérebro</button>
+                    <button onclick="verificarCiencias(this, false)">Intestino</button>
+                </div>
+                
+                <div id="res-ciencias" class="mensagem-resultado"></div>
+                
+                <button id="btn-retry-ciencias" onclick="reiniciarCiencias()">&#8635; Tentar Novamente</button>
+            </div>
+
+            <div class="content-block">
+                <h2>Curiosidade: O Som no Vácuo</h2>
+                <p>O som precisa de um meio (como o ar, a água ou um sólido) para viajar. É por isso que no espaço, não há som.</p>
+                
+            </div>
+            
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2025 - Equipe [Victor Hugo Luz de Assis] - PCA</p>
+    </footer>
+
+    <script src="ciencias.js"></script>
+
+</body>
+</html>

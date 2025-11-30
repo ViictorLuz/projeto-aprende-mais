@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprende+ | Português em Ação</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Estilos da Área de Arraste */
+        .drag-area {
+            display: flex;
+            gap: 15px;
+            padding: 20px;
+            background-color: #fff;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            margin-top: 15px;
+            min-height: 80px;
+            align-items: center;
+            justify-content: center; /* Centraliza os itens */
+            flex-wrap: wrap;
+        }
+
+        .drag-word {
+            padding: 10px 20px;
+            background-color: #f0f0f0;
+            border: 2px solid #4F46E5; /* Cor do tema */
+            border-radius: 6px;
+            cursor: grab; 
+            font-weight: bold;
+            color: #333;
+            user-select: none; /* Impede seleção de texto ao arrastar */
+        }
+
+        .drag-word:active {
+            cursor: grabbing;
+            opacity: 0.6;
+        }
+
+        /* Área onde solta as palavras (Frase) */
+        .drop-zone-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            justify-content: center;
+        }
+
+        .drop-box {
+            width: 100px;
+            height: 50px;
+            border-bottom: 3px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #e5e7eb;
+            border-radius: 4px 4px 0 0;
+        }
+
+        /* Botão de Verificar */
+        .btn-verificar {
+            margin-top: 20px;
+            padding: 12px 24px;
+            background-color: #4F46E5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background 0.3s;
+            display: block;
+            width: 100%;
+        }
+        .btn-verificar:hover { background-color: #4338ca; }
+
+        /* Mensagens de Resultado */
+        .resultado { margin-top: 15px; padding: 10px; border-radius: 5px; font-weight: bold; text-align: center; display: none; }
+        .sucesso { background-color: #dcfce7; color: #166534; border: 1px solid #22c55e; }
+        .erro { background-color: #fee2e2; color: #991b1b; border: 1px solid #ef4444; }
+
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="logo">Aprende+</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="matematica.html">Matemática</a></li>
+                    <li><a href="portugues.html" class="active">Português</a></li>
+                    <li><a href="ciencias.html">Ciências</a></li>
+                    <li><a href="agenda.html">Agenda</a></li>
+                    <li><a href="dicas.html">Dicas</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="page-content">
+            <h1>Português em Ação</h1>
+            <img src="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?q=80&w=1000&auto=format&fit=crop" alt="Português Livros" class="banner-img">
+            <p>Pratique a gramática e a formação de frases com nossos jogos interativos.</p>
+
+            <div class="content-block">
+                <h2>Jogo: Forme a Frase</h2>
+                <p>Arraste as palavras para formar a frase correta: <strong>"Eu fui à feira"</strong>.</p>
+                
+                <div class="drag-area" id="origem">
+                    <div class="drag-word" draggable="true" id="p1">fui</div>
+                    <div class="drag-word" draggable="true" id="p2">Eu</div>
+                    <div class="drag-word" draggable="true" id="p3">feira</div>
+                    <div class="drag-word" draggable="true" id="p4">à</div>
+                </div>
+                
+                <p style="margin-top: 15px; font-size: 1.1rem; font-weight: 500;">Monte a frase aqui:</p>
+                
+                <div class="drop-zone-container">
+                    <div class="drop-box" id="slot1"></div>
+                    <div class="drop-box" id="slot2"></div>
+                    <div class="drop-box" id="slot3"></div>
+                    <div class="drop-box" id="slot4"></div>
+                </div>
+
+                <button class="btn-verificar" onclick="verificarFrase()">Verificar Frase</button>
+                <div id="msg-resultado" class="resultado"></div>
+            </div>
+
+            <div class="content-block">
+                <h2>Guia Rápido: Uso dos Porquês</h2>
+                <ul style="list-style-position: inside; margin-left: 10px;">
+                    <li><strong>Por que</strong> (separado): Usado para perguntas (Ex: "Por que você foi?")</li>
+                    <li><strong>Porque</strong> (junto): Usado para respostas (Ex: "Porque choveu.")</li>
+                    <li><strong>Por quê</strong> (separado com acento): Usado no final de frases (Ex: "Você foi por quê?")</li>
+                    <li><strong>Porquê</strong> (junto com acento): Usado como substantivo, sinônimo de "motivo" (Ex: "Eu sei o porquê.")</li>
+                </ul>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2025 - Equipe [Seu Nome] - PCA - Introdução às Aplicações Web</p>
+    </footer>
+
+    <script src="portugues.js"></script>
+
+</body>
+</html>
